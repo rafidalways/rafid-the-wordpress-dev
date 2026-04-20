@@ -1,0 +1,7 @@
+# Sensitive files
+server/.env
+server/serviceAccountKey.json
+
+# Dependencies
+node_modules/
+.DS_Store

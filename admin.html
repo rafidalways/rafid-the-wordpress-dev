@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Admin Dashboard | Rafid Alom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050510;
+            --primary: #ffb400;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; margin-bottom: 50px; padding-left: 20px; }
+        .logo span { color: var(--primary); }
+
+        .nav-menu { list-style: none; flex: 1; }
+        .nav-item {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-dim);
+        }
+        .nav-item.active, .nav-item:hover {
+            background: rgba(255, 180, 0, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card h3 { font-size: 2rem; color: var(--primary); margin-bottom: 5px; }
+        .stat-card p { color: var(--text-dim); font-size: 0.9rem; }
+
+        /* Forms & Tables */
+        h2 { margin-bottom: 25px; font-weight: 800; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-dim); }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            outline: none;
+        }
+        button {
+            background: var(--primary);
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        .item-list { margin-top: 30px; }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .btn-delete { background: #ff4d4d; color: white; padding: 5px 12px; font-size: 0.8rem; }
+        .btn-reply { background: #0088ff; color: white; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; }
+
+        .msg-card {
+            border-bottom: 1px solid var(--glass-border);
+            padding: 20px 0;
+        }
+        .msg-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .msg-email { color: var(--primary); font-size: 0.8rem; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">RA<span>.</span> PRO</div>
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="showSection('dashboard')">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </li>
+            <li class="nav-item" onclick="showSection('content')">
+                <i class="fa-solid fa-pen-nib"></i> Main Content
+            </li>
+            <li class="nav-item" onclick="showSection('services')">
+                <i class="fa-solid fa-layer-group"></i> Services
+            </li>
+            <li class="nav-item" onclick="showSection('work')">
+                <i class="fa-solid fa-briefcase"></i> Featured Work
+            </li>
+            <li class="nav-item" onclick="showSection('messages')">
+                <i class="fa-solid fa-envelope"></i> Messages
+            </li>
+            <li class="nav-item" onclick="showSection('socials')">
+                <i class="fa-solid fa-share-nodes"></i> Social Links
+            </li>
+        </ul>
+        <button onclick="logout()" style="background: #ff4d4d; color: white; border: none; margin-bottom: 10px;">Logout</button>
+        <button onclick="window.location.href='index.html'" style="background: var(--glass); color: white; border: 1px solid var(--glass-border);">View Website</button>
+    </div>
+
+    <div class="main-content">
+        <!-- Dashboard -->
+        <div id="dashboard" class="section">
+            <div class="header">
+                <h2>System Overview</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <h3 id="stat-messages">0</h3>
+                    <p>Total Inbound Messages</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3 id="stat-projects">0</h3>
+                    <p>Active Showcase Projects</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3 id="stat-services">0</h3>
+                    <p>Premium Services Offered</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero & About Content Management -->
+        <div id="content" class="section hidden">
+            <h2>Website Identity</h2>
+            <div class="glass-card">
+                <form id="identity-form">
+                    <div class="form-group">
+                        <label>Hero Headline (Small)</label>
+                        <input type="text" id="hero-badge" placeholder="WordPress Expert">
+                    </div>
+                    <div class="form-group">
+                        <label>Main Title (Use <span> for color)</label>
+                        <input type="text" id="hero-title" placeholder="Building <span>Bespoke</span> Digital Solutions.">
+                    </div>
+                    <div class="form-group">
+                        <label>About Photo (Cloudinary)</label>
+                        <input type="file" id="about-image" accept="image/*" onchange="previewAboutImage(event)">
+                        <div id="about-preview" style="margin-top: 15px; display: none;">
+                            <img src="" alt="About Preview" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 2px solid var(--primary);">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>About Paragraph</label>
+                        <textarea id="about-text" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Technical Skills (Comma separated: PHP, React, JS...)</label>
+                        <input type="text" id="skills-input" placeholder="PHP, JavaScript, React, WordPress, GSAP">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label>Projects Completed (e.g. 50+)</label>
+                            <input type="text" id="stat-projects-count" placeholder="50+">
+                        </div>
+                        <div class="form-group">
+                            <label>Success Rate (e.g. 99%)</label>
+                            <input type="text" id="stat-success-rate" placeholder="99%">
+                        </div>
+                    </div>
+                    <button type="submit" id="id-submit">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Services Management -->
+        <div id="services" class="section hidden">
+            <h2>Manage Services</h2>
+            <div class="glass-card">
+                <form id="service-form">
+                    <div class="form-group">
+                        <label>Icon Class (FontAwesome)</label>
+                        <input type="text" id="svc-icon" placeholder="fa-solid fa-code" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Service Title</label>
+                        <input type="text" id="svc-title" placeholder="Theme Engineering" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="svc-desc" rows="3" required></textarea>
+                    </div>
+                    <button type="submit">Add Service</button>
+                </form>
+            </div>
+            <div class="item-list" id="services-list"></div>
+        </div>
+
+        <!-- Work Management -->
+        <div id="work" class="section hidden">
+            <h2>Featured Work Showcase</h2>
+            <div class="glass-card">
+                <form id="work-form">
+                    <div class="form-group">
+                        <label>Project Title</label>
+                        <input type="text" id="work-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category / Tech Stack</label>
+                        <input type="text" id="work-cat" placeholder="WooCommerce / React" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Live Link URL</label>
+                        <input type="url" id="work-link" placeholder="https://example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Image (Upload to Firebase)</label>
+                        <input type="file" id="work-image" accept="image/*" onchange="previewImage(event)">
+                        <div id="image-preview" style="margin-top: 15px; display: none;">
+                            <img src="" alt="Preview" style="width: 100%; max-height: 200px; object-fit: cover; border-radius: 12px; border: 1px solid var(--glass-border);">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Background (Fallback Color/Gradient)</label>
+                        <input type="text" id="work-bg" placeholder="linear-gradient(45deg, #1a1a2e, #16213e)">
+                    </div>
+                    <button type="submit" id="work-submit">Add Project</button>
+                </form>
+            </div>
+            <div class="item-list" id="work-list"></div>
+        </div>
+
+        <!-- Messages -->
+        <div id="messages" class="section hidden">
+            <h2>Inbound Messages</h2>
+            <div class="glass-card" id="messages-container">
+                <!-- Messages will be injected here -->
+            </div>
+        </div>
+
+        <!-- Socials -->
+        <div id="socials" class="section hidden">
+            <h2>Connect Options</h2>
+            <div class="glass-card">
+                <form id="socials-form">
+                    <div class="form-group">
+                        <label>LinkedIn URL</label>
+                        <input type="url" id="social-linkedin">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub URL</label>
+                        <input type="url" id="social-github">
+                    </div>
+                    <div class="form-group">
+                        <label>Twitter/X URL</label>
+                        <input type="url" id="social-twitter">
+                    </div>
+                    <button type="submit">Update Socials</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth } from "./firebase-config.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+        });
+
+        window.logout = async () => {
+            try {
+                await signOut(auth);
+                window.location.href = 'login.html';
+            } catch (err) {
+                alert(err.message);
+            }
+        };
+    </script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

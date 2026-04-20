@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafid Alom | WordPress Expert</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Pre-loader -->
+    <div class="preloader" id="preloader-overlay">
+        <div class="preloader-content">
+            <div class="preloader-logo">RA<span>.</span></div>
+            <div class="preloader-bar">
+                <div class="preloader-progress"></div>
+            </div>
+            <p class="preloader-text">WordPress Expert</p>
+        </div>
+    </div>
+
+    <!-- Background Nebula -->
+    <div class="nebula-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <!-- Mouse Glow -->
+    <div class="mouse-glow"></div>
+
+    <!-- Navigation Pill -->
+    <nav class="nav-pill">
+        <div class="nav-container">
+            <div class="logo">RA<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">Work</a></li>
+            </ul>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <a href="#contact" class="nav-cta">Connect</a>
+                <button class="mobile-toggle" style="display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <div class="hero-badge">WordPress Expert</div>
+                <h1 class="hero-title">Building <span>Bespoke</span><br>Digital Solutions.</h1>
+                <p class="hero-subtitle">Loading the latest portfolio experiences...</p>
+                <div class="hero-actions">
+                    <a href="#work" class="btn-primary">View Projects</a>
+                    <a href="#about" class="btn-glass">My Story</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="glass-card about-card reveal">
+                    <div class="about-grid">
+                        <div class="about-info">
+                            <span class="index">01. THE EXPERT</span>
+                            <h2>Elevating WordPress to an Art Form.</h2>
+                            <p>Loading personal journey and professional expertise...</p>
+                            
+                            <!-- Dedicated Skills Container -->
+                            <div class="skills-manager" style="margin-top: 30px;">
+                                <h4 style="color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px;">Technical Stack</h4>
+                                <div class="skills-cloud">
+                                    <!-- Skills will be injected here by script.js -->
+                                </div>
+                            </div>
+
+                            <div class="stats-grid" style="margin-top: 40px;">
+                                <div class="stat">
+                                    <h3>50+</h3>
+                                    <p>Projects Delivered</p>
+                                </div>
+                                <div class="stat">
+                                    <h3>99%</h3>
+                                    <p>Success Rate</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-visual">
+                            <div class="image-glass">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Premium Services</h2>
+                </div>
+                <div class="services-bento">
+                    <p style="text-align: center; color: var(--text-dim);">Connecting to service engine...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Section -->
+        <section class="work" id="work">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Featured Work</h2>
+                </div>
+                <div class="work-grid">
+                    <p style="text-align: center; color: var(--text-dim); grid-column: 1/-1;">Fetching selected works from the cloud...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="glass-card contact-card reveal">
+                    <div class="contact-header">
+                        <h2>Start a Project</h2>
+                        <p>Let's build something exceptional together.</p>
+                    </div>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <textarea placeholder="Message" rows="4" required></textarea>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top reveal">
+                <div class="footer-brand">
+                    <div class="logo">RA<span>.</span></div>
+                    <p>Expert WordPress development with a focus on high-performance architecture, security, and stunning design.</p>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#work">Work</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#">Theme Dev</a></li>
+                            <li><a href="#">Optimization</a></li>
+                            <li><a href="#">WooCommerce</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Social</h4>
+                        <ul>
+                            <li><a href="#">LinkedIn</a></li>
+                            <li><a href="#">GitHub</a></li>
+                            <li><a href="#">Twitter</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-big-text reveal">
+                <h2>RAFID ALOM</h2>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 Rafid Alom. All rights reserved.</p>
+                </div>
+                <div class="footer-extra">
+                    <a href="#home" class="back-to-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

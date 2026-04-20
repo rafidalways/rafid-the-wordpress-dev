@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <style>
+        body { background: #050510; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
+        .login-card { background: rgba(255, 255, 255, 0.05); padding: 40px; border-radius: 20px; text-align: center; }
+        input { padding: 15px; width: 250px; border-radius: 10px; border: none; outline: none; margin-bottom: 20px; display: block; }
+        button { padding: 15px 30px; border-radius: 10px; border: none; background: #ffb400; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>Admin Login</h2>
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="handleLogin()" style="width: 100%;">Login</button>
+        <p>or</p>
+        <button onclick="handleGoogleLogin()" style="width: 100%; background: #4285F4; color: white;">Sign in with Google</button>
+    </div>
+    <script type="module">
+        import { auth, googleProvider } from "./firebase-config.js";
+        import { signInWithEmailAndPassword, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        window.handleLogin = async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                window.location.href = 'admin.html';
+            } catch (error) {
+                alert(error.message);
+            }
+        };
+
+        window.handleGoogleLogin = async () => {
+            try {
+                await signInWithPopup(auth, googleProvider);
+                window.location.href = 'admin.html';
+            } catch (error) {
+                alert(error.message);
+            }
+        };
+    </script>
+</body>
+</html>
